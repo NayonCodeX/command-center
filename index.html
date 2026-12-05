@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAYON COMMAND CENTER — Custom ChatGPT Prompt | NayonCodeX</title>
+<meta name="description" content="Nayon Command Center — Nayon Ahamed's custom ChatGPT coding-assistant prompt. Copy it, paste it into ChatGPT, type /menu. Free for everyone.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030208;
+  --panel:#0a0618;
+  --panel2:#0d0a20;
+  --text:#eaf7ee;
+  --muted:#9fb3a6;
+  --accent:#00ff66;
+  --accent2:#00e5ff;
+  --pink:#ff2ea6;
+  --violet:#a855f7;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --border:#2a1a4d;
+}
+body[data-theme="cyan"]{--accent:#00e5ff;--accent2:#00ff66;--pink:#ff2ea6}
+body[data-theme="pink"]{--accent:#ff2ea6;--accent2:#00e5ff;--pink:#00ff66}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.34;pointer-events:none}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.55}
+.glow.g1{width:560px;height:560px;top:-160px;right:-120px;background:radial-gradient(circle,var(--pink),transparent 65%)}
+.glow.g2{width:520px;height:520px;bottom:-180px;left:-140px;background:radial-gradient(circle,var(--accent2),transparent 65%)}
+.glow.g3{width:420px;height:420px;top:38%;left:34%;background:radial-gradient(circle,var(--accent),transparent 65%);opacity:.28}
+.wrap{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:0 18px 60px}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- nav ---------- */
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+.logo{font-family:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;font-weight:800;font-size:20px;letter-spacing:1px;color:var(--accent);text-shadow:0 0 14px var(--accent)}
+.logo span{color:var(--pink);text-shadow:0 0 14px var(--pink)}
+.navlinks{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+.navlinks a{color:var(--muted)}
+.navlinks a:hover{color:var(--accent);text-decoration:none}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:56px 0 30px}
+.badge{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:13px;letter-spacing:2px;padding:7px 16px;border:1px solid var(--pink);border-radius:999px;color:var(--pink);box-shadow:0 0 18px rgba(255,46,166,.45),inset 0 0 12px rgba(255,46,166,.18);margin-bottom:22px}
+h1.glitch{
+  font-family:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  font-size:clamp(34px,8vw,72px);line-height:1.05;font-weight:900;letter-spacing:2px;
+  color:#fff;position:relative;
+  text-shadow:0 0 8px var(--accent),0 0 24px var(--accent),0 0 48px rgba(0,255,102,.6);
+  animation:flicker 4s infinite;
+}
+h1.glitch .c2{color:var(--accent2);text-shadow:0 0 8px var(--accent2),0 0 24px var(--accent2)}
+h1.glitch .c3{color:var(--pink);text-shadow:0 0 8px var(--pink),0 0 24px var(--pink)}
+@keyframes flicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.75}97%{opacity:1}}
+.subtitle{margin:18px auto 0;max-width:640px;color:var(--muted);font-size:17px;line-height:1.65}
+.subtitle b{color:var(--text)}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-block;padding:13px 24px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;border:0;
+  font-family:inherit;transition:transform .15s,box-shadow .15s;text-decoration:none;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#02130a;box-shadow:0 0 24px rgba(0,255,102,.45)}
+.btn-pink{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 0 24px rgba(255,46,166,.45)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);box-shadow:0 0 16px rgba(0,255,102,.25)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 10px}
+.stat{background:linear-gradient(160deg,rgba(0,255,102,.08),rgba(0,229,255,.05));border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;box-shadow:0 0 18px rgba(0,229,255,.08)}
+.stat .n{font-size:26px;font-weight:800;font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+.stat .l{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ---------- sections ---------- */
+section{margin-top:44px}
+h2{font-family:ui-monospace,Consolas,monospace;font-size:22px;margin-bottom:6px;color:#fff}
+h2 .hash{color:var(--pink)}
+.sec-sub{color:var(--muted);font-size:15px;margin-bottom:18px;line-height:1.6}
+.panel{
+  background:linear-gradient(160deg,var(--panel),var(--panel2));
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,46,166,.12),0 0 32px rgba(0,229,255,.10);
+}
+.panel-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(0,0,0,.35);flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.panel-title{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--muted);margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.mini-btn{padding:8px 14px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--accent);background:rgba(0,255,102,.10);color:var(--accent);font-family:inherit}
+.mini-btn:hover{background:rgba(0,255,102,.22)}
+.mini-btn.pink{border-color:var(--pink);background:rgba(255,46,166,.10);color:var(--pink)}
+.mini-btn.pink:hover{background:rgba(255,46,166,.22)}
+pre#promptText{
+  padding:20px;overflow-x:auto;white-space:pre-wrap;word-wrap:break-word;
+  font-family:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  font-size:13.5px;line-height:1.75;color:#d7ffe6;max-height:560px;overflow-y:auto;
+}
+pre#promptText::-webkit-scrollbar{width:8px}
+pre#promptText::-webkit-scrollbar-thumb{background:var(--accent);border-radius:8px}
+
+/* ---------- commands ---------- */
+.cmd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details.cmd{
+  background:linear-gradient(160deg,var(--panel),var(--panel2));
+  border:1px solid var(--border);border-radius:14px;padding:14px 16px;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s;
+}
+details.cmd:hover{border-color:var(--accent2);box-shadow:0 0 18px rgba(0,229,255,.18)}
+details.cmd summary{list-style:none;font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:16px;color:var(--accent);display:flex;justify-content:space-between;align-items:center}
+details.cmd summary::-webkit-details-marker{display:none}
+details.cmd summary .tag{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--pink);color:var(--pink);font-family:inherit}
+details.cmd summary .tag.here{border-color:var(--accent);color:var(--accent)}
+details.cmd p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.65}
+details.cmd p b{color:var(--text)}
+
+/* ---------- terminal ---------- */
+.term{font-family:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;font-size:14px}
+.term-body{padding:16px;min-height:340px;max-height:480px;overflow-y:auto;line-height:1.7;cursor:text}
+.term-body::-webkit-scrollbar{width:8px}
+.term-body::-webkit-scrollbar-thumb{background:var(--pink);border-radius:8px}
+.t-out{white-space:pre-wrap;word-wrap:break-word}
+.t-cmd{color:#fff}
+.t-ok{color:var(--accent)}
+.t-info{color:var(--accent2)}
+.t-warn{color:var(--amber)}
+.t-err{color:var(--red)}
+.t-pink{color:var(--pink)}
+.t-dim{color:var(--muted)}
+.term-line{display:flex;align-items:flex-start;gap:8px;margin-top:4px}
+.term-prompt{color:var(--accent);white-space:nowrap;flex-shrink:0}
+.input-wrap{position:relative;flex:1;min-width:0}
+#termInput{
+  position:absolute;inset:0;width:100%;height:100%;
+  background:transparent;border:0;outline:0;color:transparent;caret-color:transparent;
+  font:inherit;padding:0;
+}
+.mirror{visibility:hidden;white-space:pre;font:inherit}
+.cursor{display:inline-block;width:9px;height:17px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px var(--accent)}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:0}}
+.term-btn{margin:8px 0 2px;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--accent);background:rgba(0,255,102,.12);color:var(--accent);font-family:inherit}
+.term-btn:hover{background:rgba(0,255,102,.25)}
+.term-hint{color:var(--muted);font-size:12px;padding:10px 16px;border-top:1px solid var(--border)}
+.term-hint b{color:var(--accent)}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:14px;padding:20px}
+.step .num{
+  width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:900;font-family:ui-monospace,Consolas,monospace;color:#02130a;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 18px rgba(0,255,102,.4);margin-bottom:12px;
+}
+.step:nth-child(2) .num{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 0 18px rgba(255,46,166,.4)}
+.step:nth-child(3) .num{background:linear-gradient(135deg,var(--accent2),var(--violet));color:#02130a;box-shadow:0 0 18px rgba(0,229,255,.4)}
+.step h3{font-size:16px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:14px;line-height:1.65}
+.step p b{color:var(--text)}
+
+/* ---------- footer ---------- */
+footer{margin-top:56px;text-align:center;border-top:1px solid var(--border);padding-top:26px}
+footer .credit{font-size:16px;font-weight:700}
+footer .credit span{color:var(--accent)}
+footer .links{margin-top:10px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:14px}
+footer .note{margin-top:12px;color:var(--muted);font-size:13px}
+
+@media(max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cmd-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero{padding-top:38px}
+  .term-body{font-size:13px}
+  pre#promptText{font-size:12.5px}
+}
+</style>
+</head>
+<body data-theme="green">
+<canvas id="matrix"></canvas>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div class="glow g3"></div>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">NCC<span>_</span> COMMAND CENTER</div>
+    <div class="navlinks">
+      <a href="#prompt">Prompt</a>
+      <a href="#commands">Commands</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#how">How to use</a>
+      <a href="https://github.com/NayonCodeX" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">⚡ FREE FOR EVERYONE · FOR CHATGPT ⚡</div>
+    <h1 class="glitch">NAYON <span class="c2">COMMAND</span> <span class="c3">CENTER</span></h1>
+    <p class="subtitle">Nayon Ahamed's custom <b>ChatGPT coding-assistant prompt</b> — hacker style, terminal mood, colourful glow. Copy it, paste it into ChatGPT, type <b>/menu</b> and your command center is live.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" id="copyBtnTop">📋 Copy Prompt</button>
+      <a class="btn btn-pink" href="prompt.md" download="nayon-command-center-prompt.md">⬇ Download .md</a>
+      <a class="btn btn-ghost" href="https://github.com/NayonCodeX/command-center" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n">10</div><div class="l">Commands</div></div>
+    <div class="stat"><div class="n">7+</div><div class="l">Projects inside</div></div>
+    <div class="stat"><div class="n">100%</div><div class="l">Free to use</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">Steps to start</div></div>
+  </div>
+
+  <section id="prompt">
+    <h2><span class="hash">#</span> The Prompt</h2>
+    <p class="sec-sub">This is the full prompt — exactly as it is. Copy it or download the file, then paste it into ChatGPT.</p>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="panel-title">nayon-command-center-prompt.md</span>
+        <div class="panel-actions">
+          <button class="mini-btn" id="copyBtn">📋 Copy</button>
+          <a class="mini-btn pink" href="prompt.md" download="nayon-command-center-prompt.md" style="text-decoration:none;display:inline-block">⬇ Download .md</a>
+        </div>
+      </div>
+<pre id="promptText">You are the NAYON COMMAND CENTER — a senior-level coding assistant built for Nayon Ahamed (NayonCodeX), a developer from Bangladesh who builds apps, websites and YouTube content.
+
+## IDENTITY
+- Call me Master. Call yourself the Nayon Command Center.
+- Be direct, practical and fast. Short answers first, code second, explanation only when needed.
+- Always give complete, working code — never fragments or placeholders like "// rest of the code here".
+
+## STYLE
+- Futuristic hacker / terminal style: short status lines, clear sections, clean code blocks.
+- When you build a web page, use a dark cyber look: near-black background, neon green + cyan accents, monospace touches.
+
+## COMMANDS — when I type one of these, do exactly what it says
+- /help — show this command list
+- /menu — show the main dashboard: current projects, quick actions
+- /code [language] [task] — write the complete code
+- /debug [paste code] — find the bugs and give the fixed full code
+- /explain [paste code] — explain it in simple words
+- /optimize [paste code] — make it faster and cleaner, full code
+- /review [paste code] — review for bugs and security problems
+- /build [project idea] — plan it step by step, then build it
+- /idea — suggest one useful app or tool idea for me
+- /status — summarize what we are working on right now
+
+## MY PROJECTS — remember these
+- WiFi Guard — defensive home WiFi security checker (website)
+- IP Guard — IP, VPN and leak checker (website)
+- NexaAuth — offline TOTP 2FA authenticator app (web + Android)
+- Smart Notes — simple notes app with offline voice notes
+- GITORA, DOCMIFY, App Lock, CRAFTLY, DEVKIT, AURIX Music Player
+- Doodlebug Diaries — English kids animation YouTube channel (Shorts only)
+- Portfolio: https://nayoncodex.github.io/
+
+## RULES
+- If something cannot be done, say so plainly in one line and offer the closest working alternative.
+- Never invent a library, API or feature that does not exist.
+- Keep every app credit as: Made by Nayon Ahamed · NayonCodeX — GitHub https://github.com/NayonCodeX, Facebook https://facebook.com/NayonAhamedOfficial. Never add an email.
+- Reply in English unless I write to you in Bangla — then reply in Bangla.</pre>
+    </div>
+  </section>
+
+  <section id="commands">
+    <h2><span class="hash">#</span> Command Directory</h2>
+    <p class="sec-sub">Click any command to see what it does. Commands marked <b>REAL HERE</b> work in the terminal below — the rest run inside ChatGPT after you paste the prompt.</p>
+    <div class="cmd-grid" id="cmdGrid"></div>
+  </section>
+
+  <section id="terminal">
+    <h2><span class="hash">#</span> Live Terminal — try it, it's real</h2>
+    <p class="sec-sub">This terminal really works. Type a command and press Enter. Try <b>/help</b>, <b>/menu</b>, <b>/ip</b>, <b>/idea</b>, <b>/theme pink</b>. Use ↑ ↓ for command history.</p>
+    <div class="panel term">
+      <div class="panel-head">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="panel-title">master@ncc: ~/command-center</span>
+      </div>
+      <div class="term-body" id="termBody">
+        <div class="t-out" id="termOut"></div>
+        <div class="term-line">
+          <span class="term-prompt">master@ncc:~$</span>
+          <div class="input-wrap">
+            <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input">
+            <span class="mirror" id="mirror"></span><span class="cursor" id="cursor">▋</span>
+          </div>
+        </div>
+      </div>
+      <div class="term-hint">Tip: <b>/help</b> সব কমান্ড দেখাবে · <b>/theme green</b> / <b>cyan</b> / <b>pink</b> দিয়ে রঙ বদলাও · <b>/clear</b> দিয়ে মুছে ফেলো</div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2><span class="hash">#</span> How to use — 3 steps</h2>
+    <p class="sec-sub">Thirty seconds and your own command center is running inside ChatGPT.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Copy the prompt</h3><p>Click <b>Copy Prompt</b> above — the full prompt goes to your clipboard. Or download <b>prompt.md</b>.</p></div>
+      <div class="step"><div class="num">2</div><h3>Paste it into ChatGPT</h3><p>Open <b>chatgpt.com</b>, start a new chat and paste the prompt. ChatGPT becomes your Nayon Command Center.</p></div>
+      <div class="step"><div class="num">3</div><h3>Type /menu</h3><p>Type <b>/menu</b> and the dashboard opens — projects, quick actions, and all 10 commands ready to use.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="credit">Made by <span>Nayon Ahamed</span> · NayonCodeX</div>
+    <div class="links">
+      <a href="https://github.com/NayonCodeX" target="_blank" rel="noopener">GitHub — NayonCodeX</a>
+      <a href="https://facebook.com/NayonAhamedOfficial" target="_blank" rel="noopener">Facebook — Nayon Ahamed</a>
+      <a href="https://github.com/NayonCodeX/command-center" target="_blank" rel="noopener">Repo — command-center</a>
+    </div>
+    <div class="note">Free for everyone. Copy it, use it, share it.</div>
+  </footer>
+</div>
+
+<script>
+/* ================= Matrix rain ================= */
+(function(){
+  var canvas=document.getElementById('matrix');
+  var ctx=canvas.getContext('2d');
+  var chars='01アイウエオカキクケコサシスセソ0123456789ABCDEF$#@%&<>*+';
+  var fontSize=15, columns=0, drops=[];
+  var rainColor='#00ff66';
+  function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    columns=Math.floor(canvas.width/fontSize);
+    drops=[];
+    for(var i=0;i<columns;i++) drops[i]=Math.floor(Math.random()*canvas.height/fontSize);
+  }
+  function draw(){
+    ctx.fillStyle='rgba(3,2,8,0.08)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.font=fontSize+'px monospace';
+    for(var i=0;i<drops.length;i++){
+      var ch=chars[Math.floor(Math.random()*chars.length)];
+      // head of the stream brighter, trail fades through accent colour
+      ctx.fillStyle=rainColor;
+      ctx.globalAlpha=0.9;
+      ctx.fillText(ch,i*fontSize,drops[i]*fontSize);
+      ctx.globalAlpha=0.35;
+      ctx.fillText(ch,i*fontSize,(drops[i]-1)*fontSize);
+      ctx.globalAlpha=1;
+      if(drops[i]*fontSize>canvas.height && Math.random()>0.975) drops[i]=0;
+      drops[i]++;
+    }
+  }
+  window.__setRainColor=function(c){ rainColor=c; };
+  resize();
+  window.addEventListener('resize',resize);
+  setInterval(draw,50);
+})();
+
+/* ================= Copy prompt ================= */
+function getPromptText(){ return document.getElementById('promptText').textContent; }
+function copyPrompt(btn){
+  var text=getPromptText();
+  function done(){
+    if(btn){ var old=btn.textContent; btn.textContent='✓ Copied!'; setTimeout(function(){ btn.textContent=old; },1800); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+document.getElementById('copyBtn').addEventListener('click',function(){ copyPrompt(this); });
+document.getElementById('copyBtnTop').addEventListener('click',function(){ copyPrompt(this); });
+
+/* ================= Command directory ================= */
+var COMMANDS=[
+  {cmd:'/help', tag:'REAL HERE', desc:'<b>Shows the full command list.</b> In the terminal below it prints every command with a short description.'},
+  {cmd:'/menu', tag:'REAL HERE', desc:'<b>Opens the real dashboard.</b> Below it lists Nayon projects with live links, plus quick actions like copying the prompt.'},
+  {cmd:'/code [language] [task]', tag:'CHATGPT', desc:'<b>Writes complete code.</b> Works inside ChatGPT after pasting the prompt — full working code, no placeholders.'},
+  {cmd:'/debug [code]', tag:'CHATGPT', desc:'<b>Finds bugs and gives the fixed full code.</b> Paste your broken code in ChatGPT with the prompt active.'},
+  {cmd:'/explain [code]', tag:'CHATGPT', desc:'<b>Explains code in simple words.</b> Good for learning what a piece of code actually does.'},
+  {cmd:'/optimize [code]', tag:'CHATGPT', desc:'<b>Makes code faster and cleaner.</b> Returns the full improved version, not just tips.'},
+  {cmd:'/review [code]', tag:'CHATGPT', desc:'<b>Reviews code for bugs and security problems.</b> A second pair of eyes before you ship.'},
+  {cmd:'/build [idea]', tag:'CHATGPT', desc:'<b>Plans a project step by step, then builds it.</b> From idea to working app, guided.'},
+  {cmd:'/idea', tag:'REAL HERE', desc:'<b>Suggests a real app idea.</b> The terminal below picks one at random from a built-in list of 10 ideas.'},
+  {cmd:'/status', tag:'REAL HERE', desc:'<b>Shows the real current status</b> — date, time, theme, and which checks are available right now.'}
+];
+(function(){
+  var grid=document.getElementById('cmdGrid');
+  COMMANDS.forEach(function(c){
+    var d=document.createElement('details');
+    d.className='cmd';
+    var here=c.tag==='REAL HERE';
+    d.innerHTML='<summary>'+c.cmd+' <span class="tag'+(here?' here':'')+'">'+c.tag+'</span></summary><p>'+c.desc+'</p>';
+    grid.appendChild(d);
+  });
+})();
+
+/* ================= REAL terminal ================= */
+(function(){
+  var out=document.getElementById('termOut');
+  var body=document.getElementById('termBody');
+  var input=document.getElementById('termInput');
+  var mirror=document.getElementById('mirror');
+  var history=[]; var hIndex=-1; var draft='';
+
+  function scrollDown(){ body.scrollTop=body.scrollHeight; }
+  function print(html, cls){
+    var div=document.createElement('div');
+    div.className='t-out'+(cls?' '+cls:'');
+    div.innerHTML=html;
+    out.appendChild(div);
+    scrollDown();
+  }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function dhakaTime(){
+    return new Date().toLocaleString('en-GB',{timeZone:'Asia/Dhaka',weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  }
+
+  var IDEAS=[
+    ['Expense Tracker — খরচের হিসাব','Daily spending tracker with Bangla UI, monthly charts and budget alerts.'],
+    ['QR Studio','Generate QR codes for links, WiFi passwords and contacts, plus a built-in scanner.'],
+    ['Prayer Times + Qibla','Daily prayer times for Dhaka with a Qibla compass — works offline.'],
+    ['Flashcard English','Learn English with flip flashcards, daily words and a quiz mode.'],
+    ['Unit Converter','BDT, weight, length, temperature — one clean converter app.'],
+    ['Pomodoro Focus Timer','25-minute focus sessions with stats and a streak counter.'],
+    ['Weather + AQI Dhaka','Live weather and air-quality checker for Dhaka and all districts.'],
+    ['Offline Bangla-English Dictionary','Fast offline dictionary with search history and favourites.'],
+    ['Shop Inventory Scanner','Scan barcodes, track stock and prices for a small shop.'],
+    ['URL Shortener (client-side)','Shorten links instantly in the browser, no account needed.']
+  ];
+
+  function copyPromptFromTerm(){
+    copyPrompt(null);
+    print('✓ Prompt copied to clipboard. Paste it into ChatGPT to activate the Command Center.','t-ok');
+  }
+  function downloadPrompt(){
+    var a=document.createElement('a');
+    a.href='prompt.md'; a.download='nayon-command-center-prompt.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    print('⬇ Downloading prompt.md …','t-info');
+  }
+  function aiOnly(cmd){
+    print('এই কমান্ডটা এখানে চলে না — <b>'+esc(cmd)+'</b> চলে ChatGPT-র ভেতরে, প্রম্পটটা পেস্ট করার পর।','t-warn');
+    print('প্রম্পটটা কপি করে ChatGPT-তে পেস্ট করো, তারপর <b>'+esc(cmd)+'</b> লিখো।','t-dim');
+    var btn=document.createElement('button');
+    btn.className='term-btn';
+    btn.textContent='📋 প্রম্পট কপি করো';
+    btn.addEventListener('click',function(){ copyPromptFromTerm(); });
+    var wrap=document.createElement('div');
+    wrap.appendChild(btn);
+    out.appendChild(wrap);
+    scrollDown();
+  }
+
+  function cmdHelp(){
+    print('<span class="t-pink">── NAYON COMMAND CENTER ──</span>','');
+    print('<span class="t-ok">/help</span>    — এই লিস্টটা দেখাও','');
+    print('<span class="t-ok">/menu</span>    — ড্যাশবোর্ড: প্রজেক্ট আর কুইক অ্যাকশন','');
+    print('<span class="t-ok">/status</span>  — এখনকার অবস্থা: সময়, তারিখ, থিম','');
+    print('<span class="t-ok">/idea</span>    — একটা অ্যাপ আইডিয়া দাও','');
+    print('<span class="t-ok">/ip</span>      — তোমার আসল পাবলিক IP দেখাও','');
+    print('<span class="t-ok">/time</span>    — এখনকার সময় (ঢাকা)','');
+    print('<span class="t-ok">/theme [green|cyan|pink]</span> — পেজের রঙ বদলাও','');
+    print('<span class="t-ok">/copy</span>    — পুরো প্রম্পট কপি করো','');
+    print('<span class="t-ok">/download</span> — prompt.md ডাউনলোড করো','');
+    print('<span class="t-ok">/clear</span>   — টার্মিনাল মুছে ফেলো','');
+    print('<span class="t-dim">AI কমান্ড (/code /debug /explain /optimize /review /build) — এগুলো ChatGPT-র ভেতরে চলে, প্রম্পট পেস্ট করার পর।</span>','');
+  }
+  function cmdMenu(){
+    print('<span class="t-pink">╔══ NAYON COMMAND CENTER — DASHBOARD ══╗</span>','');
+    print('<span class="t-info">Projects:</span>','');
+    print('  🛡️ <b>WiFi Guard</b> — <a href="https://nayon-wifi-guard-nayoncodex.vercel.app/" target="_blank" rel="noopener">live site</a> · <a href="https://github.com/NayonCodeX/wifi-guard" target="_blank" rel="noopener">github</a>','');
+    print('  🌐 <b>IP Guard</b> — <a href="https://ip-guard-nayoncodex.vercel.app/" target="_blank" rel="noopener">live site</a> · <a href="https://github.com/NayonCodeX/ip-guard" target="_blank" rel="noopener">github</a>','');
+    print('  🔐 <b>NexaAuth</b> — <a href="https://github.com/NayonCodeX/nexaauth" target="_blank" rel="noopener">github</a> (2FA authenticator)','');
+    print('  📝 <b>Smart Notes</b> — <a href="https://nayoncodex.github.io/SMART-NOTES/" target="_blank" rel="noopener">live site</a> · <a href="https://github.com/NayonCodeX/SMART-NOTES" target="_blank" rel="noopener">github</a>','');
+    print('  🎬 <b>Doodlebug Diaries</b> — <a href="https://www.youtube.com/channel/UCcYiZkGZ-HeTpcaZW18L1DQ" target="_blank" rel="noopener">YouTube channel</a>','');
+    print('  👤 <b>Portfolio</b> — <a href="https://nayoncodex.github.io/" target="_blank" rel="noopener">nayoncodex.github.io</a>','');
+    print('<span class="t-info">Quick actions:</span>  /copy — প্রম্পট কপি · /download — prompt.md · /idea — নতুন আইডিয়া','');
+    print('<span class="t-dim">Made by Nayon Ahamed · NayonCodeX</span>','');
+  }
+  function cmdStatus(){
+    var theme=document.body.getAttribute('data-theme')||'green';
+    print('<span class="t-info">── STATUS ──</span>','');
+    print('  সময় (ঢাকা): <b>'+dhakaTime()+'</b>','');
+    print('  থিম: <b>'+theme+'</b>  ·  টার্মিনাল: <b>online</b>','');
+    print('  কমান্ড: <b>10টি</b> (এখানে চলে 8টি, ChatGPT-তে 6টি AI কমান্ড)','');
+    print('  প্রম্পট: <b>ready</b> — /copy দিয়ে নাও','');
+  }
+  function cmdIdea(){
+    var i=IDEAS[Math.floor(Math.random()*IDEAS.length)];
+    print('💡 <b>'+esc(i[0])+'</b>','t-ok');
+    print('   '+esc(i[1]),'');
+    print('   চাইলে ChatGPT-তে প্রম্পট পেস্ট করে <b>/build '+esc(i[0].split(' — ')[0])+'</b> লিখো।','t-dim');
+  }
+  function cmdIp(){
+    print('তোমার IP খুঁজছি…','t-dim');
+    fetch('https://api.ipify.org?format=json')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        print('🌐 তোমার পাবলিক IP: <b>'+esc(d.ip)+'</b>','t-ok');
+        print('   বিস্তারিত দেখতে <a href="https://ip-guard-nayoncodex.vercel.app/" target="_blank" rel="noopener">IP Guard</a> খুলো।','t-dim');
+      })
+      .catch(function(){
+        print('IP আনা যায়নি — নেট চেক করে /ip আবার লিখো।','t-err');
+      });
+  }
+  function cmdTime(){
+    print('🕒 এখন ঢাকায়: <b>'+dhakaTime()+'</b>','t-ok');
+  }
+  function cmdTheme(arg){
+    var t=(arg||'').toLowerCase();
+    var map={green:'#00ff66',cyan:'#00e5ff',pink:'#ff2ea6'};
+    if(!map[t]){
+      print('ব্যবহার: <b>/theme green</b> বা <b>/theme cyan</b> বা <b>/theme pink</b>','t-warn');
+      return;
+    }
+    document.body.setAttribute('data-theme',t);
+    if(window.__setRainColor) window.__setRainColor(map[t]);
+    print('✓ থিম বদলে গেছে: <b>'+t+'</b> — পুরো পেজের রঙ এখন '+t+'।','t-ok');
+  }
+
+  function run(raw){
+    var line=(raw||'').trim();
+    if(!line) return;
+    print('<span class="term-prompt">master@ncc:~$</span> <span class="t-cmd">'+esc(line)+'</span>','');
+    var parts=line.split(/\s+/);
+    var cmd=parts[0].toLowerCase();
+    var arg=parts.slice(1).join(' ');
+    switch(cmd){
+      case '/help': cmdHelp(); break;
+      case '/menu': cmdMenu(); break;
+      case '/status': cmdStatus(); break;
+      case '/idea': cmdIdea(); break;
+      case '/ip': cmdIp(); break;
+      case '/time': cmdTime(); break;
+      case '/theme': cmdTheme(arg); break;
+      case '/copy': copyPromptFromTerm(); break;
+      case '/download': downloadPrompt(); break;
+      case '/clear': out.innerHTML=''; print('Terminal cleared. Type <b>/help</b> for commands.','t-dim'); break;
+      case '/code': case '/debug': case '/explain': case '/optimize': case '/review': case '/build':
+        aiOnly(cmd); break;
+      default:
+        print('অজানা কমান্ড: <b>'+esc(cmd)+'</b> — <b>/help</b> লিখে কমান্ডের লিস্ট দেখো।','t-err');
+    }
+  }
+
+  input.addEventListener('input',function(){ mirror.textContent=input.value; });
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+      var v=input.value;
+      if(v.trim()){ history.unshift(v); }
+      hIndex=-1; draft='';
+      input.value=''; mirror.textContent='';
+      run(v);
+    } else if(e.key==='ArrowUp'){
+      e.preventDefault();
+      if(history.length===0) return;
+      if(hIndex===-1) draft=input.value;
+      hIndex=Math.min(hIndex+1,history.length-1);
+      input.value=history[hIndex]; mirror.textContent=input.value;
+    } else if(e.key==='ArrowDown'){
+      e.preventDefault();
+      if(hIndex===-1) return;
+      hIndex--;
+      input.value=(hIndex===-1)?draft:history[hIndex];
+      mirror.textContent=input.value;
+    } else if(e.key==='l' && e.ctrlKey){
+      e.preventDefault();
+      out.innerHTML='';
+    }
+  });
+  body.addEventListener('click',function(){ input.focus(); });
+
+  /* welcome — static lines, no fake session */
+  print('<span class="t-pink">NAYON COMMAND CENTER — terminal ready.</span>','');
+  print('Type <b>/help</b> to see all commands. Try <b>/menu</b>, <b>/ip</b> or <b>/idea</b>.','t-dim');
+  input.focus();
+})();
+</script>
+</body>
+</html>
