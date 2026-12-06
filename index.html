@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NAYON COMMAND CENTER — Custom ChatGPT Prompt | NayonCodeX</title>
 <meta name="description" content="Nayon Command Center — Nayon Ahamed's custom ChatGPT coding-assistant prompt. Copy it, paste it into ChatGPT, type /menu. Free for everyone.">
+<meta name="theme-color" content="#00ff66">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -522,6 +525,7 @@ var COMMANDS=[
       return;
     }
     document.body.setAttribute('data-theme',t);
+    try{ localStorage.setItem('ncc_theme',t); }catch(e){}
     if(window.__setRainColor) window.__setRainColor(map[t]);
     print('✓ থিম বদলে গেছে: <b>'+t+'</b> — পুরো পেজের রঙ এখন '+t+'।','t-ok');
   }
@@ -577,6 +581,16 @@ var COMMANDS=[
     }
   });
   body.addEventListener('click',function(){ input.focus(); });
+
+  /* restore saved theme + register service worker (PWA) */
+  try{
+    var saved=localStorage.getItem('ncc_theme');
+    if(saved && ['green','cyan','pink'].indexOf(saved)!==-1){
+      document.body.setAttribute('data-theme',saved);
+      if(window.__setRainColor){ var mc={green:'#00ff66',cyan:'#00e5ff',pink:'#ff2ea6'}; window.__setRainColor(mc[saved]); }
+    }
+  }catch(e){}
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 
   /* welcome — static lines, no fake session */
   print('<span class="t-pink">NAYON COMMAND CENTER — terminal ready.</span>','');

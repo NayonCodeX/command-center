@@ -1,9 +1,17 @@
-# 🖥️ NAYON COMMAND CENTER — Custom ChatGPT Prompt
+<div align="center">
 
-> **Your own hacker-style coding assistant for ChatGPT.**
-> Copy the prompt, paste it into ChatGPT, type `/menu` — your command center is live.
+# 🖥️ NAYON COMMAND CENTER
 
-🌐 **Live site:** https://command-center-nayoncodex.vercel.app/
+### Your own hacker-style coding assistant for ChatGPT — copy the prompt, paste it into ChatGPT, type `/menu`.
+
+[![Live Site](https://img.shields.io/badge/🌐_Live_Site-command--center--nayoncodex.vercel.app-00ff66?style=for-the-badge)](https://command-center-nayoncodex.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-NayonCodeX-181717?style=for-the-badge&logo=github)](https://github.com/NayonCodeX/command-center)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![PWA](https://img.shields.io/badge/PWA-Installable-00e5ff?style=for-the-badge)](https://command-center-nayoncodex.vercel.app/)
+
+**[🌐 Visit the live site](https://command-center-nayoncodex.vercel.app/)** &nbsp;·&nbsp; **[⬇️ Download this site (ZIP)](https://github.com/NayonCodeX/command-center/archive/refs/heads/main.zip)**
+
+</div>
 
 ---
 
@@ -11,8 +19,20 @@
 
 **Everyone can download it — completely free:**
 
-- **Prompt file:** [nayon-command-center-prompt.md](prompt.md) (direct download)
-- **Whole site (ZIP):** [Download command-center (ZIP)](https://github.com/NayonCodeX/command-center/archive/refs/heads/main.zip)
+- **Prompt file:** [prompt.md](prompt.md) (direct download)
+- **Whole site (ZIP):** [⬇️ Download command-center (ZIP)](https://github.com/NayonCodeX/command-center/archive/refs/heads/main.zip)
+
+Unzip and open `index.html` — no install, no build step, no account needed. Or on GitHub: click the green **Code** button → **Download ZIP**.
+
+---
+
+## ✨ Features
+
+- **🎛️ Real interactive terminal** — try `/help`, `/menu`, `/ip`, `/idea`, `/time`, `/theme pink`, `/copy`, `/download`, `/clear` right on the page. `/ip` shows your real public IP, `/idea` suggests a real app idea, `/theme` recolours the whole page — and your theme is remembered next visit.
+- **⌨️ 10 ChatGPT commands** — `/help /menu /code /debug /explain /optimize /review /build /idea /status`, with a full prompt that turns ChatGPT into your command center.
+- **🎨 Colourful hacker mood** — matrix rain, neon green/cyan/pink themes, glowing cards, mobile-friendly.
+- **📱 Installable PWA** — add it to your phone's home screen; the page works offline via a service worker.
+- **🛡️ Honest by design** — the AI commands (`/code`, `/debug`, `/build`…) run inside ChatGPT with the prompt. The page never fakes code output.
 
 ---
 
